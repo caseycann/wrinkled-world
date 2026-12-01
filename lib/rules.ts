@@ -127,6 +127,14 @@ export function stageSecondsLeft(startedAtMs: number, minutes: number, nowMs: nu
   return Math.max(0, Math.ceil((endMs - nowMs) / 1000))
 }
 
+// The projector shows a countdown only for these stages (both run in the CDL,
+// where students work on their own). The teacher console shows every timer.
+export const DISPLAY_TIMER_STAGES: readonly StageName[] = ['Negotiate', 'Reaction']
+
+export function displayShowsTimer(stage: StageName): boolean {
+  return DISPLAY_TIMER_STAGES.includes(stage)
+}
+
 // "M:SS" for a countdown value in seconds.
 export function formatCountdown(seconds: number): string {
   const s = Math.max(0, Math.floor(seconds))

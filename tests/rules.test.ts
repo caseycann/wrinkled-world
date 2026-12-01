@@ -18,8 +18,19 @@ import {
   applyChanges,
   tokensBelowZero,
   hasAnyChange,
+  displayShowsTimer,
   type Tier,
 } from '@/lib/rules'
+
+describe('displayShowsTimer', () => {
+  it('shows the countdown on the projector only for Negotiate and Reaction', () => {
+    expect(displayShowsTimer('Negotiate')).toBe(true)
+    expect(displayShowsTimer('Reaction')).toBe(true)
+    for (const s of ['Session 0', 'Stage Setting', 'Plan', 'Report', 'Consequences'] as const) {
+      expect(displayShowsTimer(s)).toBe(false)
+    }
+  })
+})
 
 describe('tierFromTokens', () => {
   // All boundary edges required by CLAUDE.md

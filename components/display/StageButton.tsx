@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import useSWR from 'swr'
 import {
   advanceStartsNewRound,
+  displayShowsTimer,
   formatCountdown,
   nextStageLocation,
   stageSecondsLeft,
@@ -42,7 +43,8 @@ export function StageButton({
     return () => clearInterval(id)
   }, [])
 
-  const hasTimer = stage != null && stage.minutes > 0
+  // Only some stages show a countdown on the projector (the console shows all).
+  const hasTimer = stage != null && stage.minutes > 0 && displayShowsTimer(stage.stage)
   const secondsLeft = hasTimer
     ? stageSecondsLeft(Date.parse(stage.startedAt), stage.minutes, now + clockOffsetMs)
     : 0

@@ -183,6 +183,8 @@ when the win conditions are met.
 - The countdown is computed from `Started at` plus the stage's minutes. **Never auto-advance.** At 0,
   play a chime and pulse the button. The countdown corrects for the display computer's clock using
   `serverNow` from `/api/state`.
+- The display shows the countdown (and chimes) only for **Negotiate and Reaction**
+  (`DISPLAY_TIMER_STAGES` in `lib/rules.ts`). The teacher console shows the timer for every stage.
 
 ## Crises
 
