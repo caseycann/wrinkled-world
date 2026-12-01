@@ -22,6 +22,12 @@ import {
   type Tier,
 } from '@/lib/rules'
 
+describe('stage descriptions', () => {
+  it('every round stage has a description for the display', () => {
+    for (const s of ROUND_STAGES) expect(s.description.trim()).not.toBe('')
+  })
+})
+
 describe('displayShowsTimer', () => {
   it('shows the countdown on the projector only for Negotiate and Reaction', () => {
     expect(displayShowsTimer('Negotiate')).toBe(true)
@@ -275,7 +281,7 @@ describe('stageDefinition', () => {
   })
 
   it('Negotiate → 10 min in CDL', () => {
-    expect(stageDefinition('Negotiate')).toEqual({ name: 'Negotiate', minutes: 10, room: 'CDL' })
+    expect(stageDefinition('Negotiate')).toMatchObject({ name: 'Negotiate', minutes: 10, room: 'CDL' })
   })
 })
 

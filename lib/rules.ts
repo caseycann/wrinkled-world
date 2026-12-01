@@ -35,6 +35,7 @@ export interface StageDefinition {
   name: StageName
   minutes: number
   room: string
+  description: string   // what students do, shown on the display's stage panel
 }
 
 // Round 0 has a single stage with no countdown.
@@ -42,18 +43,25 @@ export const SESSION_ZERO: StageDefinition = {
   name: 'Session 0',
   minutes: 0,
   room: 'Media Lab',
+  description: '',
 }
 
 // Every round from 1 on cycles through these six stages in order.
 // There is no round limit: the game ends when the win conditions are met,
 // which the Game Master decides in the room. The app has no end-game step.
 export const ROUND_STAGES: readonly StageDefinition[] = [
-  { name: 'Stage Setting', minutes: 5,  room: 'Media Lab' },
-  { name: 'Plan',          minutes: 5,  room: 'Media Lab' },
-  { name: 'Negotiate', minutes: 10, room: 'CDL'       },
-  { name: 'Report',        minutes: 10, room: 'Media Lab' },
-  { name: 'Reaction',      minutes: 5,  room: 'CDL'       },
-  { name: 'Consequences',  minutes: 10, room: 'Media Lab' },
+  { name: 'Stage Setting', minutes: 5,  room: 'Media Lab',
+    description: 'Introduce new crises.' },
+  { name: 'Plan',          minutes: 5,  room: 'Media Lab',
+    description: 'Meet with your country and make a plan.' },
+  { name: 'Negotiate',     minutes: 10, room: 'CDL',
+    description: 'Trade, write agreements, and buy tokens and assets.' },
+  { name: 'Report',        minutes: 10, room: 'Media Lab',
+    description: 'Stand and report the trades, agreements and military actions you made. Roll dice for any actions.' },
+  { name: 'Reaction',      minutes: 5,  room: 'CDL',
+    description: 'In your countries, work out your income and token changes.' },
+  { name: 'Consequences',  minutes: 10, room: 'Media Lab',
+    description: 'Report all changes. Make sure the board matches your assets, money and tokens.' },
 ]
 
 export function stageDefinition(stage: StageName): StageDefinition {

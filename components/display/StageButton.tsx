@@ -7,6 +7,7 @@ import {
   displayShowsTimer,
   formatCountdown,
   nextStageLocation,
+  stageDefinition,
   stageSecondsLeft,
 } from '@/lib/rules'
 import type { StageState } from '@/lib/state'
@@ -179,6 +180,7 @@ export function StageButton({
   const nextLabel = startsNewRound ? `Round ${next.round}` : next.stage
 
   const fraction = hasTimer ? secondsLeft / (stage.minutes * 60) : 0
+  const description = stageDefinition(stage.stage).description
 
   return (
     <div className="flex w-full flex-col gap-3">
@@ -201,7 +203,7 @@ export function StageButton({
 
         {hasTimer ? (
           <>
-            <div className="mt-1.5 font-mono text-[132px] font-semibold leading-none tabular-nums text-ww-amber">
+            <div className="mt-1 font-mono text-[112px] font-semibold leading-none tabular-nums text-ww-amber">
               {formatCountdown(secondsLeft)}
             </div>
             <div className="relative mt-2 h-2.5 w-full bg-ww-line" aria-hidden>
@@ -210,9 +212,12 @@ export function StageButton({
                 style={{ width: `${Math.max(0, Math.min(1, fraction)) * 100}%` }}
               />
             </div>
+            {description && (
+              <p className="mt-3 text-[26px] leading-snug text-ww-text">{description}</p>
+            )}
           </>
         ) : (
-          <div className="flex-1" />
+          <p className="mt-3 border-t border-ww-line pt-4 text-[32px] leading-snug text-ww-text">{description}</p>
         )}
 
         <div className="mt-auto flex items-baseline justify-between gap-4 pt-2">

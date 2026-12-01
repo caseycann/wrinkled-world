@@ -185,6 +185,8 @@ when the win conditions are met.
   `serverNow` from `/api/state`.
 - The display shows the countdown (and chimes) only for **Negotiate and Reaction**
   (`DISPLAY_TIMER_STAGES` in `lib/rules.ts`). The teacher console shows the timer for every stage.
+- The display's stage panel shows a short description of what students do in each stage (the
+  `description` of each stage in `lib/rules.ts`), below the timer where there is one.
 
 ## Crises
 
